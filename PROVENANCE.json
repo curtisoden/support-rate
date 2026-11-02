@@ -1,0 +1,69 @@
+{
+  "dependencies": [],
+  "description": "Standalone Support Rate scoring with explicit missingness semantics",
+  "export_tool_sha256": "c236799155fe8a7f964fb06db362d1f7d4673ef45559318a09e41b0983589ca0",
+  "files": [
+    {
+      "destination": "LICENSE",
+      "export_sha256": "1ca8056821bee4f1cd8f4f23c1b0178d50d581597b9dc47432d7252443bed923",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/LICENSE",
+      "source_sha256": "1ca8056821bee4f1cd8f4f23c1b0178d50d581597b9dc47432d7252443bed923",
+      "transformation": "byte_copy"
+    },
+    {
+      "destination": "README.md",
+      "export_sha256": "4c646ca91e43870b38cafe333c01e0bd0736afec31f8ffd658f64fef2ec2b43d",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/README.md",
+      "source_sha256": "749db52ff23113118e50c633261df5059ac654bbb98688673fd35a9c108b445d",
+      "transformation": "standalone_readme_prefix"
+    },
+    {
+      "destination": "pyproject.toml",
+      "export_sha256": "26038eef98879207c439a36e53950038b87878259c51ec9cfb2f11fc3f59ca2b",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/pyproject.toml",
+      "source_sha256": "26038eef98879207c439a36e53950038b87878259c51ec9cfb2f11fc3f59ca2b",
+      "transformation": "byte_copy"
+    },
+    {
+      "destination": "src/support_rate/__init__.py",
+      "export_sha256": "a566423c9f2fa6ab81984429af926a9bedb3bf0ae668cf7e765e025315e256fd",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/src/support_rate/__init__.py",
+      "source_sha256": "a566423c9f2fa6ab81984429af926a9bedb3bf0ae668cf7e765e025315e256fd",
+      "transformation": "byte_copy"
+    },
+    {
+      "destination": "src/support_rate/scoring.py",
+      "export_sha256": "c176a0949a53677fb844778aec517cc8abb4e8d8aacd9e6b7b75351413210437",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/src/support_rate/scoring.py",
+      "source_sha256": "c176a0949a53677fb844778aec517cc8abb4e8d8aacd9e6b7b75351413210437",
+      "transformation": "byte_copy"
+    },
+    {
+      "destination": "tests/test_support_rate_contract.py",
+      "export_sha256": "6722a45bb8026aaa4d9af7dc7f118ccdc8abfe414e3337f49cc19f2e1b2757f0",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/tests/test_support_rate_contract.py",
+      "source_sha256": "6722a45bb8026aaa4d9af7dc7f118ccdc8abfe414e3337f49cc19f2e1b2757f0",
+      "transformation": "byte_copy"
+    }
+  ],
+  "license": "MIT",
+  "license_source": "archive/LICENSE",
+  "license_source_sha256": "1ca8056821bee4f1cd8f4f23c1b0178d50d581597b9dc47432d7252443bed923",
+  "module": "support_rate",
+  "name": "support-rate",
+  "owner": "curtisoden",
+  "plan_sha256": "de1d6a23c89596e6e097a2017bbbda8a8bba2543aeee784f0b40c4236018709a",
+  "project": "genai-tools",
+  "project_visibility": "private",
+  "schema_version": 1,
+  "source_commit": "8943b47d7cd88f91e0ceb41c0a33015eeda97904",
+  "source_repository": "https://github.com/curtisoden/Synthetic-Truth",
+  "version": "0.1.0",
+  "visibility": "private"
+}
