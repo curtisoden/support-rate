@@ -1,7 +1,7 @@
 {
   "dependencies": [],
   "description": "Standalone Support Rate scoring with explicit missingness semantics",
-  "export_tool_sha256": "c236799155fe8a7f964fb06db362d1f7d4673ef45559318a09e41b0983589ca0",
+  "export_tool_sha256": "78e8d72c2a4ecfd422e93b609a694f87b192520dcdb177b08860b793b24f0ee8",
   "files": [
     {
       "destination": "LICENSE",
@@ -13,7 +13,7 @@
     },
     {
       "destination": "README.md",
-      "export_sha256": "4c646ca91e43870b38cafe333c01e0bd0736afec31f8ffd658f64fef2ec2b43d",
+      "export_sha256": "a740636c0a089230009bafcabed0f6f1d425dd6381da57fcb0d5af33928261c0",
       "mode": "100644",
       "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/README.md",
       "source_sha256": "749db52ff23113118e50c633261df5059ac654bbb98688673fd35a9c108b445d",
@@ -50,6 +50,46 @@
       "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/libraries/support-rate/tests/test_support_rate_contract.py",
       "source_sha256": "6722a45bb8026aaa4d9af7dc7f118ccdc8abfe414e3337f49cc19f2e1b2757f0",
       "transformation": "byte_copy"
+    },
+    {
+      "destination": "DEPENDENCY_SOURCES.json",
+      "export_sha256": "01cd9ebace3a9b55ecbe9c795630fa4ef2eb87bc9c90aab369cc2eb6d07aa408",
+      "mode": "100644",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "generated_dependency_lock"
+    },
+    {
+      "destination": "ci/check_package.py",
+      "export_sha256": "463ca085a3a49458767a6c5edc8371b2eb0266676a5a8f73ef7667ffe2336f1f",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/scripts/repository_maintenance/check_package.py",
+      "source_sha256": "463ca085a3a49458767a6c5edc8371b2eb0266676a5a8f73ef7667ffe2336f1f",
+      "transformation": "maintenance_template"
+    },
+    {
+      "destination": ".github/workflows/package.yml",
+      "export_sha256": "58b556bd8a135a72b3c3d3dff843218c3c22ee7f271c7c85575c5ba3b4185a63",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/scripts/repository_maintenance/ci.yml",
+      "source_sha256": "787549ebb5a03c434065da86cc9c4d1bcd61bfcf6d54f59cd9fdcca766b90851",
+      "transformation": "maintenance_template"
+    },
+    {
+      "destination": "ci/requirements-ci.txt",
+      "export_sha256": "9040f33115a3d9cf8fb3918e9b7d39403b7bdf4a6d8fc3221d93fc1d76db6309",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/scripts/repository_maintenance/requirements-ci.txt",
+      "source_sha256": "9040f33115a3d9cf8fb3918e9b7d39403b7bdf4a6d8fc3221d93fc1d76db6309",
+      "transformation": "maintenance_template"
+    },
+    {
+      "destination": "MAINTENANCE.md",
+      "export_sha256": "d0f70b59d3c79941becd15070a8569d0a67d3e43816c3356ad9d2d1bf452337e",
+      "mode": "100644",
+      "source": "dba-830/dissertation_proposal_asrs/synthetic_truth_app/scripts/repository_maintenance/MAINTENANCE.md",
+      "source_sha256": "d0f70b59d3c79941becd15070a8569d0a67d3e43816c3356ad9d2d1bf452337e",
+      "transformation": "maintenance_template"
     }
   ],
   "license": "MIT",
@@ -58,11 +98,11 @@
   "module": "support_rate",
   "name": "support-rate",
   "owner": "curtisoden",
-  "plan_sha256": "de1d6a23c89596e6e097a2017bbbda8a8bba2543aeee784f0b40c4236018709a",
+  "plan_sha256": "d9f7deb060eab0bcac7698e3ee3c20c2414951ddba2645405c9d3c9b33299401",
   "project": "genai-tools",
   "project_visibility": "private",
   "schema_version": 1,
-  "source_commit": "8943b47d7cd88f91e0ceb41c0a33015eeda97904",
+  "source_commit": "8cc0cd9273fc1e83acb2428bdb1a4a9b411d575e",
   "source_repository": "https://github.com/curtisoden/Synthetic-Truth",
   "version": "0.1.0",
   "visibility": "private"

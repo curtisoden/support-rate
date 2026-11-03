@@ -2,7 +2,7 @@
 
 ## Standalone checkout (WI-121 export)
 
-Source: [Synthetic-Truth](https://github.com/curtisoden/Synthetic-Truth/tree/8943b47d7cd88f91e0ceb41c0a33015eeda97904),
+Source: [Synthetic-Truth](https://github.com/curtisoden/Synthetic-Truth/tree/8cc0cd9273fc1e83acb2428bdb1a4a9b411d575e),
 distribution `support-rate==0.1.0`. See `PROVENANCE.json` for source paths and
 SHA-256 values. Repository visibility: `private`. License: `MIT`; see `LICENSE`.
 No package-index publication is established by this export.
