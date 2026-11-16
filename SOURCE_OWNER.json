@@ -1,0 +1,22 @@
+{
+  "schema": "standalone-source-owner-v1",
+  "repository": "curtisoden/support-rate",
+  "name": "support-rate",
+  "module": "support_rate",
+  "version": "0.1.1",
+  "dependencies": [],
+  "ownership_work_item": "Synthetic-Truth/WI-278",
+  "previous_standalone_commit": "75f609f0260e7d7d29ebf3e26fd05324b281f78d",
+  "extraction_source_commit": "8cc0cd9273fc1e83acb2428bdb1a4a9b411d575e",
+  "preserved_extraction_files": {
+    "history/extraction-provenance.json": "07e51ff8313d8fd3549e4fe20fe8d503c9ccceccb328f926d4fc455521289f29",
+    "history/extraction-dependencies.json": "01cd9ebace3a9b55ecbe9c795630fa4ef2eb87bc9c90aab369cc2eb6d07aa408",
+    "history/extraction-readme.md": "a740636c0a089230009bafcabed0f6f1d425dd6381da57fcb0d5af33928261c0",
+    "history/extraction-maintenance.md": "d0f70b59d3c79941becd15070a8569d0a67d3e43816c3356ad9d2d1bf452337e",
+    "history/extraction-workflow.yml": "58b556bd8a135a72b3c3d3dff843218c3c22ee7f271c7c85575c5ba3b4185a63"
+  },
+  "prior_algorithm_sha256": {
+    "src/support_rate/__init__.py": "a566423c9f2fa6ab81984429af926a9bedb3bf0ae668cf7e765e025315e256fd",
+    "src/support_rate/scoring.py": "c176a0949a53677fb844778aec517cc8abb4e8d8aacd9e6b7b75351413210437"
+  }
+}
