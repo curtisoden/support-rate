@@ -161,6 +161,9 @@ if __name__ == "__main__":
         )
         result = fetch(json.loads(args.lock.read_bytes()), args.directory, client)
         print(json.dumps({"verified_wheels": result}, indent=2))
-    except (GitHubToolError, ValueError, TypeError, OSError):
+    except GitHubToolError as error:
+        # This exception class contains only static internal reason codes.
+        sys.exit(str(error))
+    except (ValueError, TypeError, OSError):
         # Never echo untrusted manifest values or remote messages from CLI errors.
         sys.exit("PRIVATE_WHEEL_OPERATION_FAILED")

@@ -228,8 +228,10 @@ class GitHubPATClient:
     @classmethod
     def from_ci_environment(cls):
         """Use only the already approved private-dependency Actions secret."""
+        # Treat installation tokens as opaque Bearer strings, including long JWT forms.
+        # Reject header separators/control characters; do not infer token permissions.
         value = os.environ.get("ST_SOURCE_READ_TOKEN", "")
-        if not re.fullmatch(r"[A-Za-z0-9_]{20,512}", value):
+        if not re.fullmatch(r"[A-Za-z0-9._~+/-]{20,4096}={0,2}", value):
             raise GitHubToolError("CI_CREDENTIAL_UNAVAILABLE")
         client = cls.__new__(cls)
         client.__authorization = "Bearer " + value
