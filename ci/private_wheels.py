@@ -60,6 +60,7 @@ def validate_lock(value):
         if (
             type(row) is not dict
             or set(row) != FIELDS
+            or any(type(row[k]) is not str for k in FIELDS - {"release_id", "asset_id", "size"})
             or row.get("name") not in NAMES
             or row["name"] in seen
             or row["repository"] != "curtisoden/" + row["name"]
@@ -87,7 +88,7 @@ def verify_wheel(raw, row):
         raise ValueError("PRIVATE_WHEEL_HASH_MISMATCH")
     try:
         with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-            names = archive.namelist()
+            names = [info.orig_filename for info in archive.infolist()]
             if len(names) != len(set(names)) or any(
                 "\\" in n
                 or "\x00" in n
@@ -160,6 +161,6 @@ if __name__ == "__main__":
         )
         result = fetch(json.loads(args.lock.read_bytes()), args.directory, client)
         print(json.dumps({"verified_wheels": result}, indent=2))
-    except (GitHubToolError, ValueError, OSError):
+    except (GitHubToolError, ValueError, TypeError, OSError):
         # Never echo untrusted manifest values or remote messages from CLI errors.
         sys.exit("PRIVATE_WHEEL_OPERATION_FAILED")

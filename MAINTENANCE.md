@@ -23,3 +23,9 @@ Record local/Linux/Windows checks and compare source/archive wheel members.
 Never move an existing version tag or overwrite a different asset. A new code
 or metadata change receives a new reviewed version. Consumers update their own
 trusted full-hash locks explicitly; tags alone do not select executable bytes.
+
+RELEASE_WHEEL.json records the current reviewed canonical own wheel. CI reads
+it using the same repository's Actions token, verifies full hash/metadata,
+requires rebuilt member parity, and installs those exact release bytes.
+A new version first removes the old own selection for candidate checks,
+then records the new reviewed asset after release; old tags stay fixed.

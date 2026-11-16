@@ -66,7 +66,14 @@ def verify_owned_source(package: Path, commit: str) -> dict:
             raise ValueError("OWNED_SOURCE_SYMLINK")
         if path.read_bytes() != git("show", commit + ":" + name):
             raise ValueError("OWNED_COMMITTED_BYTES_MISMATCH")
-    ignored = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".dependency-wheels"}
+    ignored = {
+        ".git",
+        "__pycache__",
+        ".pytest_cache",
+        ".ruff_cache",
+        ".dependency-wheels",
+        ".release-wheels",
+    }
     actual = set()
     for directory, dirs, files in os.walk(package, followlinks=False):
         for name in dirs:
@@ -178,6 +185,34 @@ def verify_runtime_wheels(package: Path, wheelhouse: Path | None, provenance: di
     return observed
 
 
+def select_canonical_wheel(package, wheelhouse, canonical, provenance):
+    """Install a committed release selection only when rebuilt payloads match."""
+    lock_path = package / "RELEASE_WHEEL.json"
+    if not lock_path.exists():
+        return None
+    import shutil
+
+    from private_wheels import fetch, validate_lock
+
+    lock = json.loads(lock_path.read_bytes())
+    rows = validate_lock(lock)
+    if len(rows) != 1 or (rows[0]["name"], rows[0]["version"]) != (
+        provenance["name"],
+        provenance["version"],
+    ):
+        raise ValueError("CANONICAL_RELEASE_IDENTITY_MISMATCH")
+    if canonical is None:
+        raise ValueError("CANONICAL_RELEASE_CACHE_REQUIRED")
+    fetch(lock, canonical)
+    row = rows[0]
+    built, selected = wheelhouse / row["filename"], canonical / row["filename"]
+    if wheel_member_hashes(built) != wheel_member_hashes(selected):
+        raise ValueError("CANONICAL_RELEASE_PAYLOAD_MISMATCH")
+    built_hash = sha256(built.read_bytes())
+    shutil.copyfile(selected, built)
+    return {**row, "rebuilt_wheel_sha256": built_hash, "rebuilt_payload_match": True}
+
+
 def check(
     package: Path,
     commit: str,
@@ -186,6 +221,7 @@ def check(
     output: Path,
     *,
     runtime_wheelhouse: Path | None = None,
+    canonical_wheelhouse: Path | None = None,
 ) -> dict:
     if sys.version_info[:2] != (3, 12):
         raise ValueError("PYTHON_312_REQUIRED")
@@ -229,6 +265,9 @@ def check(
         (notice,) = [p for p in first.namelist() if p.endswith(".dist-info/licenses/LICENSE")]
         if first.read(notice) != (package / "LICENSE").read_bytes():
             raise ValueError("LICENSE_MISMATCH")
+    canonical_selection = select_canonical_wheel(
+        package, wheelhouse, canonical_wheelhouse, provenance
+    )
     environment = output / "installed"
     venv.EnvBuilder(with_pip=True).create(environment)
     python = environment / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
@@ -339,6 +378,7 @@ def check(
         "source_owner": provenance["repository"],
         "tracked_files": provenance["tracked_files"],
         "private_dependency_wheels": private,
+        "canonical_wheel": canonical_selection,
         "external_runtime_wheels": runtime,
         "sdist_rebuild_member_parity": True,
         "installed_tests": tests.strip(),
@@ -360,6 +400,7 @@ if __name__ == "__main__":
     parser.add_argument("--tools-wheelhouse", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--runtime-wheelhouse", type=Path)
+    parser.add_argument("--canonical-wheelhouse", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -370,6 +411,7 @@ if __name__ == "__main__":
                 args.tools_wheelhouse,
                 args.output,
                 runtime_wheelhouse=args.runtime_wheelhouse,
+                canonical_wheelhouse=args.canonical_wheelhouse,
             ),
             indent=2,
         )

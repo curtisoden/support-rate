@@ -42,5 +42,12 @@ jobs:
         if: ${{ false }}
         run: |
           python -m pip download --only-binary=:all: --no-deps --require-hashes -r ci/requirements-runtime.txt -d "$RUNNER_TEMP/runtime-wheels"
+      - name: Download canonical own release when selected
+        env:
+          ST_SOURCE_READ_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f RELEASE_WHEEL.json ]; then
+            python ci/private_wheels.py --lock RELEASE_WHEEL.json --directory .release-wheels --ci-credential
+          fi
       - name: Verify source and installed contracts offline
-        run: python ci/check_owned_package.py --package . --commit '${{ github.sha }}' --private-wheelhouse .dependency-wheels --tools-wheelhouse "$RUNNER_TEMP/tool-wheels" --output "$RUNNER_TEMP/package-check"
+        run: python ci/check_owned_package.py --package . --commit '${{ github.sha }}' --private-wheelhouse .dependency-wheels --canonical-wheelhouse .release-wheels --tools-wheelhouse "$RUNNER_TEMP/tool-wheels" --output "$RUNNER_TEMP/package-check"
