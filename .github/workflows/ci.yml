@@ -40,6 +40,7 @@ jobs:
         run: python ci/private_wheels.py --lock PRIVATE_WHEELS.json --directory .dependency-wheels --ci-credential
       - name: Download hash-locked numerical runtime wheels
         if: ${{ false }}
-        run: python -m pip download --only-binary=:all: --no-deps --require-hashes -r ci/requirements-runtime.txt -d "$RUNNER_TEMP/runtime-wheels"
+        run: |
+          python -m pip download --only-binary=:all: --no-deps --require-hashes -r ci/requirements-runtime.txt -d "$RUNNER_TEMP/runtime-wheels"
       - name: Verify source and installed contracts offline
         run: python ci/check_owned_package.py --package . --commit '${{ github.sha }}' --private-wheelhouse .dependency-wheels --tools-wheelhouse "$RUNNER_TEMP/tool-wheels" --output "$RUNNER_TEMP/package-check"
