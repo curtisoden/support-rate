@@ -3,10 +3,10 @@
   "repository": "curtisoden/support-rate",
   "name": "support-rate",
   "module": "support_rate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "dependencies": [],
-  "ownership_work_item": "Synthetic-Truth/WI-278",
-  "previous_standalone_commit": "75f609f0260e7d7d29ebf3e26fd05324b281f78d",
+  "ownership_work_item": "Synthetic-Truth/WI-347",
+  "previous_standalone_commit": "4214213087d7bdf79d264132f5977f5847e5c9a9",
   "extraction_source_commit": "8cc0cd9273fc1e83acb2428bdb1a4a9b411d575e",
   "preserved_extraction_files": {
     "history/extraction-provenance.json": "07e51ff8313d8fd3549e4fe20fe8d503c9ccceccb328f926d4fc455521289f29",

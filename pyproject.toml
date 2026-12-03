@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "support-rate"
-version = "0.1.1"
+version = "0.1.2"
 description = "Support Rate scoring with explicit missing-outcome semantics"
 readme = "README.md"
 license = "MIT"
@@ -16,7 +16,7 @@ dependencies = []
 packages = ["src/support_rate"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/support_rate", "tests", "README.md", "pyproject.toml", "LICENSE"]
+include = ["src/support_rate", "tests", "README.md", "pyproject.toml", "LICENSE", "docs", "papers", "examples"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
