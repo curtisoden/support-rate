@@ -177,7 +177,7 @@ derived results separately from primary scores and their original failure states
 
 ## Python Scorer and Independent Use
 
-The `support-rate` 0.1.1 package exports `score_statuses` and the
+The `support-rate` 0.1.1 package (Oden, 2026a) exports `score_statuses` and the
 immutable result type `ScoredSupportRate`. The function signature is
 `score_statuses(statuses, *, extraction_failed=False)`. It accepts an iterable
 of `supported`, `unsupported` and `instrument_failure` labels and rejects an
@@ -289,7 +289,7 @@ support among the assertions counted, while the supplied sources can remain
 incomplete or outdated. Source quality, response presence, proposition count
 and any separately defined coverage measure therefore accompany interpretation.
 Organizations can use these outputs within the wider controls discussed by
-Oden (2026), choosing operational responses for their own risk setting.
+Oden (2026b), choosing operational responses for their own risk setting.
 
 ## Worked Example With BioASQ Evidence
 
@@ -407,7 +407,9 @@ Li, C.-C., Voss, T., Kowalski, K., Yang, B., Kleijn, H. J., Jones, C. J., Bosch,
 
 Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P. W., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long-form text generation. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 12076–12100). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.741
 
-Oden, C. M. (2026). *Support Rate as a control for evidence-bounded generative AI in decision support systems* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-governance.md
+Oden, C. M. (2026a). *Support Rate* (Version 0.1.1) [Computer software]. GitHub. https://github.com/curtisoden/support-rate
+
+Oden, C. M. (2026b). *Support Rate as a control for evidence-bounded generative AI in decision support systems* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-governance.md
 
 Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring attribution in natural language generation models. *Computational Linguistics, 49*(4), 777–840. https://doi.org/10.1162/coli_a_00486
 
