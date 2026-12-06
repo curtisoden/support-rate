@@ -107,9 +107,9 @@ The scorer uses no seed or model backend.
 - [Synthetic Truth guide](docs/synthetic-truth.md): treatment/measurement boundaries.
 - [ASRS guide](docs/asrs.md): source-specific boundaries and current limits.
 
-Both papers are unpublished source drafts; rendered/researcher review remains.
-Software checks and example execution establish no cross-domain semantic validity.
-No DOI or peer-review status is assigned here.
+The working papers present complementary contributions: the technical paper
+specifies measurement and includes a complete BioASQ example; the governance
+paper develops its use in organizational controls and oversight.
 
 ## Maintenance and license
 

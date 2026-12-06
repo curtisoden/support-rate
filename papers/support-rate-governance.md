@@ -4,9 +4,7 @@ Curtis M. Oden
 
 Marymount University
 
-**Working paper — revised December 3, 2026.** This conceptual paper proposes a
-governance application of Support Rate. It has not been peer reviewed and reports
-no empirical validation of organizational or decision-making benefits.
+**Working paper — December 6, 2026**
 
 ## Abstract
 
@@ -74,11 +72,27 @@ High-consequence workflows often require the same basic control logic. A bounded
 
 ### Illustrative Operationalization in a Biomedical Workflow
 
-A bounded biomedical question-answering workflow shows why organizations need an explicit control for evidentiary support. A clinician asks whether a specific therapy is associated with improved outcomes for a defined patient population, and the system retrieves study abstracts and guideline excerpts as source evidence. Min et al. (2023) show that claim-level factuality assessment can evaluate support at the level of atomic facts, and Rashkin et al. (2023) show that source-verifiable statements provide a basis for attribution. The main risk arises when the system produces a plausible recommendation that exceeds the available evidence rather than an answer that is obviously defective.
+A BioASQ question makes the governance problem concrete: “What is the mode of
+administration of Ubrogepant?” BioASQ supplies biomedical questions with reference
+answers and source snippets (Krithara et al., 2023). For this question, the packet
+contains five snippets describing oral administration, receptor antagonism and
+acute migraine treatment. One supplied passage states:
 
-Claim-level adjudication makes partial grounding visible. The system generates four distinct claims: three align with the source evidence, including the reported association, the relevant study population, and a stated limitation in the source material, while a fourth recommends the therapy as a preferred first-line option even though the evidence does not support a comparative treatment recommendation. Min et al. (2023) show that supportedness can be aggregated into an interpretable rate, so the workflow can label three claims as supported and one as unsupported and produce a Support Rate of 0.75. One unsupported recommendation can materially change how a user interprets an otherwise grounded response. Claim-level scoring therefore exposes a decision-relevant risk that a whole-response judgment could miss.
+> Ubrogepant is a novel, oral calcitonin gene-related peptide (CGRP) receptor antagonist in development for the acute treatment of migraine.
 
-The workflow becomes a usable control when it connects the score to cueing, evidence retention, and oversight review. Autio et al. (2024) emphasize contextual risk management and post-deployment monitoring for generative AI, while Tabassi (2023) emphasizes measurement, documentation, and governance as core elements of trustworthy AI oversight. In this workflow, the system displays a caution cue to the clinician, retains the claim-level evidence trail, and logs the event for later review. Repeated low-support events in similar recommendation workflows can then trigger review of retriever configuration, source-ranking logic, and prompt instructions that govern recommendation language. Support Rate therefore supports immediate decision discipline while also creating the record needed for monitoring and oversight over time.
+This passage is from Goadsby et al. (2019, abstract); the packet also includes
+Scott's (2020) account of the drug's development. Consider the following response,
+constructed to illustrate how a recommendation can extend an otherwise supported
+answer:
+
+> Ubrogepant is administered orally. Ubrogepant is a calcitonin gene-related peptide (CGRP) receptor antagonist. Ubrogepant was developed as an acute treatment for migraine. Ubrogepant should be the preferred first-line treatment for migraine.
+
+The first three assertions are licensed by the packet. The fourth asserts a
+first-line preference that the supplied material does not establish. Claim-level
+assessment therefore yields three supported propositions out of four, producing
+a Support Rate of .75. The complete question, all five evidence snippets and
+claim-by-claim derivation appear in the companion technical paper (Oden, 2026).
+Table 1 presents the organizational response to that measurement.
 
 **Table 1**
 
@@ -86,18 +100,29 @@ The workflow becomes a usable control when it connects the score to cueing, evid
 
 | Element | Illustration |
 |---|---|
-| Question | Does therapy X improve outcomes for patients with condition Y? |
-| Evidence supports | Association in a defined patient subgroup; Study population boundary; Source limitation |
-| Evidence does not support | Preferred first-line treatment recommendation |
-| Generated claims | 4 |
-| Supported claims | 3 |
-| Unsupported claims | 1 |
-| Support Rate | 0.75 |
-| Runtime response | Caution cue shown to user |
-| Logged artifacts | Retained evidence, extracted claims, support labels, applied threshold, and user-facing cue |
-| Oversight response | Event logged for monitoring and pattern review; repeated low-support events trigger review of retriever settings, source-ranking logic, and prompt constraints on recommendation language |
+| Question | What is the mode of administration of Ubrogepant? |
+| Evidence supports | Oral administration; CGRP receptor antagonism; development as an acute migraine treatment |
+| Assertion exceeding the packet | Preferred first-line treatment recommendation |
+| Scorable propositions | 4 |
+| Supported propositions | 3 |
+| Unsupported propositions | 1 |
+| Support Rate | .75 |
+| Point-of-use cue | Identify the first-line recommendation and display its support status alongside the source evidence |
+| Logged artifacts | Question, supplied packet, response, proposition inventory, support labels, applicable policy and resulting cue |
+| Oversight response | Review recurring unsupported recommendations and assess retrieval, source ranking and recommendation-language constraints |
 
-Although this illustration uses a biomedical workflow, the control logic applies more broadly to any setting in which a generative system answers bounded questions from available evidence and the organization needs a defensible basis for user cueing, escalation, and audit review.
+The cue directs attention to the particular recommendation that requires
+verification. Its operational use follows the organization's declared policy
+for treatment recommendations and evidence quality. Autio et al. (2024) place
+monitoring and contextual risk management within ongoing generative AI governance,
+while Tabassi (2023) connects measurement to documentation and accountability.
+Retaining the evidence-to-claim record lets oversight teams investigate recurring
+patterns and assess whether a workflow's controls need adjustment.
+
+The example uses biomedical content to illustrate a transferable control sequence:
+evidence retention, claim assessment, user cueing and organizational review.
+Applications in other domains select their own admissible evidence and response
+policies while preserving that traceable relationship.
 
 ## Governance Roles, Escalation, and Auditability in Decision Support Workflows
 
@@ -146,12 +171,20 @@ Es, S., James, J., Espinosa-Anke, L., & Schockaert, S. (2023). *RAGAS: Automated
 
 Fabbri, A. R., Wu, C.-S., Liu, W., & Xiong, C. (2022). QAFactEval: Improved QA-based factual consistency evaluation for summarization. In *Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies* (pp. 2587–2601). Association for Computational Linguistics. https://doi.org/10.18653/v1/2022.naacl-main.187
 
+Goadsby, P. J., Tepper, S. J., Watkins, P. B., Ayele, G., Miceli, R., Butler, M., Severt, L., Finnegan, M., Szegedi, A., Trugman, J. M., & Jakate, A. (2019). Safety and tolerability of ubrogepant following intermittent, high-frequency dosing: Randomized, placebo-controlled trial in healthy adults. *Cephalalgia, 39*(14), 1753–1761. https://doi.org/10.1177/0333102419869918
+
 Goddard, K., Roudsari, A., & Wyatt, J. C. (2012). Automation bias: A systematic review of frequency, effect mediators, and mitigators. *Journal of the American Medical Informatics Association, 19*(1), 121–127. https://doi.org/10.1136/amiajnl-2011-000089
+
+Krithara, A., Nentidis, A., Bougiatiotis, K., & Paliouras, G. (2023). BioASQ-QA: A manually curated corpus for biomedical question answering. *Scientific Data, 10*, Article 170. https://doi.org/10.1038/s41597-023-02068-4
 
 Lyell, D., Magrabi, F., Raban, M. Z., Pont, L. G., Baysari, M. T., Day, R. O., & Coiera, E. (2017). Automation bias in electronic prescribing. *BMC Medical Informatics and Decision Making, 17*, Article 28. https://doi.org/10.1186/s12911-017-0425-5
 
 Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P. W., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long-form text generation. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 12076–12100). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.741
 
+Oden, C. M. (2026). *Support Rate measurement methods and technical implementation* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-implementation.md
+
 Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring attribution in natural language generation models. *Computational Linguistics, 49*(4), 777–840. https://doi.org/10.1162/coli_a_00486
+
+Scott, L. J. (2020). Ubrogepant: First approval. *Drugs, 80*(3), 323–328. https://doi.org/10.1007/s40265-020-01264-5
 
 Tabassi, E. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.100-1

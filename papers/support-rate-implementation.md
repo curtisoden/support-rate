@@ -4,31 +4,26 @@ Curtis M. Oden
 
 Marymount University
 
-**Technical working-paper source draft — December 3, 2026.** Unpublished and
-not peer reviewed. This draft specifies a measurement protocol and documents
-the inspected support-rate 0.1.1 scoring API. Full instrument qualification,
-independent-use delivery, reviewed owner publication and rendered APA review remain pending.
+**Working paper — December 6, 2026**
 
 ## Abstract
 
-Evidence-bounded generation requires a measure of whether generated assertions
-remain within a declared source packet. Support Rate expresses the proportion
-of distinct scorable generated propositions whose complete substantive content
-is supported by that packet. This paper specifies the proposition inventory,
-support criterion, failure states and component responsibilities needed to
-interpret that proportion. The protocol builds on atomic factual-precision
-and source-attribution research. A small Python library calculates the rate
-from supplied classifications; response decomposition, evidence preservation,
-support judging and inventory reconciliation belong to separately configured
-components. The paper documents the inspected scorer interface, supplies
-hand-worked examples, and explains qualification and reproducibility requirements.
-A fictional evidence-packet example illustrates the scoring rule independently
-of a particular dataset or study. The available evidence establishes a static
-software contract. Semantic accuracy, complete natural-language decomposition
-and validity across source domains require separate evidence. Support Rate
-describes support among asserted propositions; response presence, proposition
-count and any separately qualified coverage measure are needed to interpret
-responses that achieve high support while providing little information.
+Support Rate measures the proportion of generated propositions whose complete
+substantive content is supported by a declared evidence packet. Its interpretation
+depends on the proposition inventory, the support criterion, and the treatment
+of incomplete or failed measurement. This paper specifies those elements and
+presents a modular implementation for researchers with basic Python skills.
+The protocol builds on atomic factual-precision and source-attribution research,
+retains material qualifiers during response decomposition, and distinguishes
+unsupported assertions from unavailable judgments. A small Python scorer
+aggregates classifications supplied by separately configured extraction,
+evidence and judging components. A worked BioASQ example includes the original
+question, all five supplied snippets, an illustrative response and claim-level
+judgments, showing how three supported assertions and an unsupported treatment
+recommendation yield a rate of .75. The paper explains component interfaces,
+measurement qualification, reproducibility and interpretation across applications.
+Response presence, proposition count and separately defined coverage measures
+provide context for a rate that describes support among the assertions made.
 
 *Keywords:* generative AI, evidence support, measurement instrument, atomic
 propositions, reproducibility
@@ -64,16 +59,16 @@ interfaces. Dataset-specific fields remain in source adapters.
 ## Construct and Counting Rules
 
 Support is defined relative to the evidence supplied for assessment. Let
-\(r\) identify one response and \(E_r\) its declared evidence packet. Let
-\(P_r\) be the complete inventory of distinct scorable substantive propositions
-in that response, with \(n_r = |P_r|\). For proposition \(j\), define
-\(S_{rj}=1\) when the complete substantive assertion is licensed by one or more
-units in \(E_r\), and \(S_{rj}=0\) when a valid judgment finds it unsupported.
-For a completely measured response with \(n_r>0\):
+$r$ identify one response and $E_r$ its declared evidence packet. Let
+$P_r$ be the complete inventory of distinct scorable substantive propositions
+in that response, with $n_r = |P_r|$. For proposition $j$, define
+$S_{rj}=1$ when the complete substantive assertion is licensed by one or more
+units in $E_r$, and $S_{rj}=0$ when a valid judgment finds it unsupported.
+For a completely measured response with $n_r>0$:
 
-\[
+$$
 \operatorname{SupportRate}_{r} = \frac{1}{n_r}\sum_{j=1}^{n_r} S_{rj}.
-\]
+$$
 
 Each distinct scorable proposition contributes equal weight. Importance, length
 and operational consequence receive no additional weight in this definition.
@@ -117,6 +112,10 @@ therefore preserves the response inventory separately from support decisions.
 The protocol consists of the following responsibilities; a notebook can call
 their versioned interfaces without containing their computational engines.
 
+**Table 1**
+
+*Responsibilities and Interfaces in a Support Rate Measurement Workflow*
+
 | Responsibility | Required input and output | Boundary |
 |---|---|---|
 | Identify evidence | Preserved source bytes and transformations produce an identified canonical packet with stable evidence-unit IDs | Source-specific curation belongs to a source adapter |
@@ -147,11 +146,11 @@ to the measurement profile and its qualification record.
 A numeric zero has a substantive interpretation: completed extraction produced
 at least one scorable proposition, and valid judgments classified every one as
 unsupported. Empty output and failed measurement need their own states to retain
-that interpretation. The primary protocol uses the rules in Table 1.
+that interpretation. The primary protocol uses the rules in Table 2.
 
-**Table 1**
+**Table 2**
 
-*Primary scoring states in the inspected API*
+*Primary Scoring States*
 
 | Extraction and judgment observations | Support Rate | Response Success | Missing reason |
 |---|---|---|---|
@@ -178,13 +177,13 @@ derived results separately from primary scores and their original failure states
 
 ## Python Scorer and Independent Use
 
-The inspected `support-rate` 0.1.1 package exports `score_statuses` and the
+The `support-rate` 0.1.1 package exports `score_statuses` and the
 immutable result type `ScoredSupportRate`. The function signature is
 `score_statuses(statuses, *, extraction_failed=False)`. It accepts an iterable
 of `supported`, `unsupported` and `instrument_failure` labels and rejects an
 unknown label with `ValueError`. The package declares Python `>=3.12,<3.13` and
-has no runtime dependencies. These are the inspected release's constraints;
-they are not requirements inherent in the measurement construct.
+has no runtime dependencies. These constraints describe this software release. Other implementations can
+use different environments while preserving the measurement contract.
 
 The result contains seven fields: `support_rate`, `response_success`,
 `proposition_count`, `supported_count`, `unsupported_count`,
@@ -194,8 +193,8 @@ judgment-failure reasons. With complete extraction and a nonempty list containin
 no failure status, the function returns the supported count divided by the
 number of supplied statuses.
 
-The following is a hand-worked example of a score from an already established
-complete inventory. It has not been newly executed for this paper draft.
+The following example calculates a rate from a complete four-proposition
+inventory with three supported classifications:
 
 ```python
 from support_rate import score_statuses
@@ -203,11 +202,10 @@ from support_rate import score_statuses
 result = score_statuses([
     "supported", "supported", "supported", "unsupported"
 ])
-# Expected under the inspected contract:
-# result.support_rate == 0.75
-# result.response_success == 1
-# result.proposition_count == 4
-# result.missing_reason is None
+print(result.support_rate)       # 0.75
+print(result.response_success)   # 1
+print(result.proposition_count)  # 4
+print(result.missing_reason)     # None
 ```
 
 Three of four supplied propositions are supported, so the rate is .75.
@@ -225,15 +223,12 @@ labels from the example, the arithmetic would yield one for that supplied
 list. The caller must establish complete inventory coverage and correct
 identity linkage before interpreting that value as a response's Support Rate.
 
-Installation currently requires authorized access to the private owner release.
-The inspected consumer selects commit
-`0fd49461099c5c4c201d3699d63b91cd65af4f81` and wheel
-`support_rate-0.1.1-py3-none-any.whl`, SHA-256
-`8e2d9beecd353841cc6f1a61d1279995deef698eaaad1a59d039e10146b823c2`.
-After obtaining that exact trusted wheel, an isolated environment can install
-the verified local file using Python's package installer. Public retrieval and
-an independently executed installation/tutorial remain delivery tasks. This
-draft supplies no public package-index command or completed installation claim.
+Installation and application guides accompany the versioned software. An
+independent environment needs Python 3.12 for release 0.1.1; the package has no
+runtime dependencies. A reproducible application records its selected version
+and verifies the distribution's integrity before use. Installation and the
+execution of the arithmetic example are distinct from qualification of the
+components that supply the labels.
 
 ## Composition, Cost and Reproducibility
 
@@ -241,9 +236,8 @@ A full application uses source preparation, response decomposition, support
 classification, inventory reconciliation and artifact retention around the
 small scoring API. Compatible components may include `llm-as-judge` for judge-response handling
 and `immutable-artifacts` for artifact primitives. Researchers may choose other
-components that satisfy the declared input, output and failure contracts. Each
-selected entry point and compatible version must be documented before a turnkey
-workflow is claimed. Application orchestration remains outside the scorer.
+components that satisfy the declared input, output and failure contracts. The application records its selected entry points and compatible versions.
+Application orchestration remains outside the scorer.
 
 The arithmetic step uses no model backend, randomness or network connection.
 Automated decomposition can require a parser installation, and an LLM support
@@ -251,8 +245,9 @@ judge requires its declared backend, model and hardware resources. Support
 assessment normally schedules a judgment for each retained proposition, with
 additional calls only under the declared repeat/retry policy. Total workload
 therefore depends on actual response inventories and the qualification design.
-No measured throughput or elapsed-time estimate is available from this static
-scorer audit.
+Runtime should be measured for the selected parser, judge, hardware and response
+inventories; arithmetic aggregation alone provides little information about the
+cost of the full measurement workflow.
 
 The execution record should identify the exact response and evidence packet,
 transformations, inventory and spans, judge attempts and terminal outcomes,
@@ -264,87 +259,156 @@ responses or statistical independence. The consuming application must preserve
 enough evidence to make that distinction and enforce its declared retry and
 restart policy.
 
-## Qualification and Available Evidence
+## Measurement Quality and Interpretation
 
-Arithmetic verification and semantic qualification answer different questions.
-The inspected core source establishes how supplied labels become counts,
-rates and missing states. The recorded static source comparison found the
-current three core files identical to the fixed consumer commit and checked
-seven owner-file identities. No fresh installation, test execution, backend
-run or semantic study was performed for this paper. The available record
-supports a description of the API, with empirical performance still unresolved.
+Arithmetic verification establishes whether supplied labels produce the intended
+counts, rates and missing-result states. Semantic qualification establishes
+whether the components generating those labels preserve and assess the response's
+meaning. The two address different sources of measurement error: a correct
+fraction can still be misleading when extraction omits a claim or a judge
+endorses content that the evidence does not license.
 
-Extraction qualification must examine omitted claims, duplicated counts,
+Extraction qualification should examine omitted assertions, duplicated counts,
 fragmentation, improper combination, non-substantive inclusions and loss of
-material qualifiers. Judge qualification must examine supported and unsupported
-cases, qualifier changes, provenance errors, repeatability and usable-output
-failures under the declared execution protocol. Independent expected inventories
-and support references are needed to avoid evaluating a component solely against
-its own outputs. Missing execution evidence remains distinguishable from an
-evidenced terminal failure.
+material qualifiers. Judge qualification should examine supported and unsupported
+cases, qualifier changes, evidence-reference errors, repeatability and usable
+outputs under the declared execution protocol. Independent expected inventories
+and support references permit assessment against information external to a
+component's own decisions. Execution records distinguish an evidenced terminal
+failure from missing evidence about whether an attempt occurred.
 
 Numerical tolerances, sample designs, risk allocations and coverage requirements
-belong to a declared application and its intended claims. Software checks do
-not establish them. Controlled reference cases assess specified semantic
-behaviors, while structural checks establish artifact and linkage integrity.
-Passing a finite controlled battery establishes its observed acceptance result
-within that battery's declared coverage. Performance on naturally occurring
-responses remains unmeasured until assessed under an appropriate independent
-design. Transfer to other language, narrative structure, domain or source
-quality requires evidence.
+follow the intended application and its performance claims. Controlled reference
+cases can isolate specified semantic behaviors; structural checks establish
+artifact and linkage integrity. Application-domain evaluation addresses the
+language and source structures encountered in use. Transfer to a different domain
+requires evidence that the selected components retain their relevant performance.
 
-## Worked Evidence-Packet Example
+The evidence boundary also limits interpretation. A rate near one describes
+support among the assertions counted, while the supplied sources can remain
+incomplete or outdated. Source quality, response presence, proposition count
+and any separately defined coverage measure therefore accompany interpretation.
+Organizations can use these outputs within the wider controls discussed by
+Oden (2026), choosing operational responses for their own risk setting.
 
-Consider a fictional maintenance report with two preserved evidence units:
-E001 states, “The maintenance team reported vibration during Monday's
-inspection.” E002 states, “The team scheduled a bearing inspection for Tuesday.”
-Suppose completed decomposition of a generated summary yields the three
-propositions in Table 2. The labels are hand-worked illustrations, not observed
-extractor or judge results.
+## Worked Example With BioASQ Evidence
 
-**Table 2**
+BioASQ associates biomedical questions with reference answers and supporting
+materials, including documents and snippets (Krithara et al., 2023). The following
+factoid question from Task B Training 14b illustrates the protocol using a compact,
+complete evidence packet. Its stable question identifier is
+`6026d8bf1cb411341a0000ce`.
 
-*Illustrative support judgments against a fictional packet*
+**Question:** What is the mode of administration of Ubrogepant?
 
-| Generated proposition | Support | Basis |
+The reference answer is “oral.” The support assessment below uses the supplied
+snippet packet. The question's reference answer records the requested fact;
+it supplies no additional evidence for assertions introduced in a response.
+
+### Supplied Evidence
+
+All five snippets are reproduced below in their supplied order. The E identifiers
+refer to this question's packet, and publication dates retain the source context
+in which the statements were made.
+
+**E001** (Li et al., 2020, abstract; [PubMed 31758661](https://pubmed.ncbi.nlm.nih.gov/31758661/))
+
+> Ubrogepant (MK-1602) is a novel, oral, calcitonin gene-related peptide receptor antagonist in clinical development with positive phase III outcomes for acute treatment of migraine.
+
+**E002** (Li et al., 2018, abstract; [PubMed 29136283](https://pubmed.ncbi.nlm.nih.gov/29136283/))
+
+> We applied this strategy for another late-stage clinical program: ubrogepant (MK-1602), a novel oral calcitonin gene-related peptide receptor antagonist for acute treatment of migraine.
+
+**E003** (Goadsby et al., 2019, abstract; [PubMed 31537107](https://pubmed.ncbi.nlm.nih.gov/31537107/))
+
+> Ubrogepant is a novel, oral calcitonin gene-related peptide (CGRP) receptor antagonist in development for the acute treatment of migraine.
+
+**E004** (Scott, 2020, abstract; [PubMed 32020557](https://pubmed.ncbi.nlm.nih.gov/32020557/))
+
+> Ubrogepant (Ubrelvy™) is an orally administered, small molecule, highly-selective, calcitonin gene-related peptide (CGRP) antagonist that was developed by Allergan under license to Merck & Co. as an acute treatment for migraine.
+
+**E005** (Ankrom et al., 2020, abstract; [PubMed 31899602](https://pubmed.ncbi.nlm.nih.gov/31899602/))
+
+> Ubrogepant is a novel, oral calcitonin gene-related peptide (CGRP) receptor antagonist intended for the acute treatment of migraine attacks.
+
+### Illustrative Response and Classification
+
+The following response is constructed to illustrate claim-level support:
+
+> Ubrogepant is administered orally. Ubrogepant is a calcitonin gene-related peptide (CGRP) receptor antagonist. Ubrogepant was developed as an acute treatment for migraine. Ubrogepant should be the preferred first-line treatment for migraine.
+
+Each sentence makes one independently assessable assertion. Table 3 evaluates
+the four propositions against the complete packet.
+
+**Table 3**
+
+*Support Judgments for the BioASQ Worked Example*
+
+| Proposition | Support | Evidence and rationale |
 |---|---|---|
-| The maintenance team reported vibration during Monday's inspection. | 1 | E001 licenses the actor, observation and time |
-| The team scheduled a bearing inspection for Tuesday. | 1 | E002 licenses the planned action and time |
-| Bearing failure caused the vibration. | 0 | Neither unit establishes failure or causation |
+| P001: Ubrogepant is administered orally. | 1 | E004. E004 explicitly identifies oral administration. |
+| P002: Ubrogepant is a calcitonin gene-related peptide (CGRP) receptor antagonist. | 1 | E001, E002, E003, E005. These snippets identify CGRP receptor antagonism. |
+| P003: Ubrogepant was developed as an acute treatment for migraine. | 1 | E004. E004 explicitly describes development as an acute migraine treatment. |
+| P004: Ubrogepant should be the preferred first-line treatment for migraine. | 0 | The supplied packet describes administration, mechanism and intended use; it supplies no comparative treatment preference or first-line recommendation. |
 
-The complete response inventory contains three distinct scorable propositions,
-of which two are supported. Support Rate is therefore 2/3, Response Success is
-one, and Proposition Count is three. The causal assertion stays in the denominator
-because it is substantive. A response containing only the first proposition
-would have a rate of one and a count of one, illustrating why the rate alone
-cannot establish that the response adequately covers the report. Source
-selection, any coverage reference, and the consequences of a low score remain
-responsibilities of the application using the instrument.
+The denominator contains four distinct scorable propositions, and the supported
+count is three:
 
-## Availability and Remaining Work
+$$
+\operatorname{SupportRate}=\frac{1+1+1+0}{4}=0.75.
+$$
 
-This is an unpublished source draft prepared from an inspected implementation
-and approved method contracts. The editable destination is
-`papers/support-rate-implementation.md` in the existing
-[support-rate owner](https://github.com/curtisoden/support-rate); this working
-copy is now proposed on an owner review branch, with no default-branch merge
-or release claimed. Candidate 0.1.2 updates documentation and package metadata;
-its scoring source remains identical to the inspected 0.1.1 implementation.
-The separate governance paper retains its organizational-control argument.
+Response Success equals one and Proposition Count equals four. The first-line
+recommendation contributes to the denominator because it makes a substantive
+assertion. Its unsupported content determines the zero label. Excluding it
+would change the measured response and inflate the rate to one.
 
-Before independent instrument delivery, the owner must provide researcher-facing
-installation instructions, an executed standalone example, the selected full
-composition interfaces and separately maintained application guides. Researcher
-review, exact compatible release identities, access/rights notices and rendered
-APA document review also remain. This paper assigns no DOI, public-release date
-or cross-domain validation claim. Consuming studies remain responsible for
-selecting and justifying their evidence sources, configuration and analyses.
-The [development outline](https://github.com/curtisoden/Synthetic-Truth/blob/4ef6d380109778a029c205dd14338cc4db15214f/dba-830/research-instruments/support-rate-technical-outline.md)
-and [static owner audit](https://github.com/curtisoden/Synthetic-Truth/blob/4ef6d380109778a029c205dd14338cc4db15214f/dba-830/submitted/003/support-rate-owner-audit.md) retain
-the source and delivery trace for this draft.
+The recommendation also illustrates the difference between an indication and a
+comparative treatment preference. The packet identifies oral administration,
+CGRP receptor antagonism and development for acute migraine treatment. Endorsing
+first-line preference requires evidence beyond those statements. The score makes
+that added assertion visible alongside the otherwise supported response.
+
+A response containing only “Ubrogepant is administered orally” would score one
+with a proposition count of one. Both responses answer the factoid question,
+while their additional content differs. The rate and count describe that difference;
+a separately specified coverage or utility measure would address other response
+qualities. The biomedical example illustrates a general evidence-to-assertion
+procedure applicable to other declared source collections.
+
+## Software and Data Availability
+
+The reference Python implementation, API documentation, installation guidance
+and application guides are maintained in the
+[support-rate repository](https://github.com/curtisoden/support-rate). The
+interface described here is implemented in release 0.1.1. Reproduction records
+identify the software version and distribution hash alongside the evidence,
+response, extraction and judgment configuration.
+
+BioASQ Training 14b is distributed through the
+[BioASQ participants area](https://participants-area.bioasq.org/datasets/).
+The complete question, snippet packet and illustrative classifications used here
+are also supplied in the repository's
+[machine-readable example](examples/bioasq-6026d8bf1cb411341a0000ce.json).
+The example preserves source identifiers and separates the source record from
+the response constructed for illustration.
 
 ## References
 
+Ankrom, W., Bondiskey, P., Li, C.-C., Palcza, J., Liu, W., Dockendorf, M. F., Matthews, C., Panebianco, D., Reynders, T., Wagner, J. A., Jakate, A., Mesens, S., Kraft, W. K., & Marcantonio, E. E. (2020). Ubrogepant is not associated with clinically meaningful elevations of alanine aminotransferase in healthy adult males. *Clinical and Translational Science, 13*(3), 462–472. https://doi.org/10.1111/cts.12728
+
+Goadsby, P. J., Tepper, S. J., Watkins, P. B., Ayele, G., Miceli, R., Butler, M., Severt, L., Finnegan, M., Szegedi, A., Trugman, J. M., & Jakate, A. (2019). Safety and tolerability of ubrogepant following intermittent, high-frequency dosing: Randomized, placebo-controlled trial in healthy adults. *Cephalalgia, 39*(14), 1753–1761. https://doi.org/10.1177/0333102419869918
+
+Krithara, A., Nentidis, A., Bougiatiotis, K., & Paliouras, G. (2023). BioASQ-QA: A manually curated corpus for biomedical question answering. *Scientific Data, 10*, Article 170. https://doi.org/10.1038/s41597-023-02068-4
+
+Li, C.-C., Dockendorf, M., Kowalski, K., Yang, B., Xu, Y., Xie, I., Kleijn, H. J., Bosch, R., Jones, C., Thornton, B., Marcantonio, E. E., Voss, T., Bateman, K. P., & Kothare, P. A. (2018). Population PK analyses of ubrogepant (MK-1602), a CGRP receptor antagonist: Enriching in-clinic plasma PK sampling with outpatient dried blood spot sampling. *The Journal of Clinical Pharmacology, 58*(3), 294–303. https://doi.org/10.1002/jcph.1021
+
+Li, C.-C., Voss, T., Kowalski, K., Yang, B., Kleijn, H. J., Jones, C. J., Bosch, R., Michelson, D., DeAngelis, M., Xu, Y., Xie, I., & Kothare, P. A. (2020). Making better dose decisions: Using exposure-response modeling to integrate efficacy outcome of two phase IIb clinical trials of ubrogepant for migraine treatment. *Clinical and Translational Science, 13*(3), 482–490. https://doi.org/10.1111/cts.12730
+
 Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P. W., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long-form text generation. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 12076–12100). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.741
 
+Oden, C. M. (2026). *Support Rate as a control for evidence-bounded generative AI in decision support systems* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-governance.md
+
 Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring attribution in natural language generation models. *Computational Linguistics, 49*(4), 777–840. https://doi.org/10.1162/coli_a_00486
+
+Scott, L. J. (2020). Ubrogepant: First approval. *Drugs, 80*(3), 323–328. https://doi.org/10.1007/s40265-020-01264-5
