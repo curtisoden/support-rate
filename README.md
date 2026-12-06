@@ -104,6 +104,7 @@ The scorer uses no seed or model backend.
   measurement protocol, rationale, implementation and limitations.
 - [Governance working paper](papers/support-rate-governance.md): organizational
   controls, monitoring, oversight and auditability.
+- [Word and PDF editions and build instructions](papers/README.md).
 - [Synthetic Truth guide](docs/synthetic-truth.md): treatment/measurement boundaries.
 - [ASRS guide](docs/asrs.md): source-specific boundaries and current limits.
 

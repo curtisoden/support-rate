@@ -54,7 +54,7 @@ Claim extraction creates the scorable units that make support monitoring possibl
 
 Support adjudication requires explicit labels and validated decision rules. Rashkin et al. (2023) show why source-verifiable attribution strengthens evaluation, while recent work on hallucination and factuality metrics shows that automated evaluators do not always align with expert judgment or transfer reliably across tasks and domains. Organizations therefore need calibration, validation, and periodic review rather than blind reliance on a single evaluator. For binary Support Rate, a fully supported claim receives 1 and an unsupported or contradicted claim receives 0. An unresolved judgment remains unavailable. Workflow-specific testing must establish the reliability of these decisions.
 
-Aggregation turns claim-level judgments into a signal that managers and oversight teams can interpret consistently. Min et al. (2023) show that claim-level supportedness can be aggregated into an interpretable rate, and Es et al. (2023) show that statement-level faithfulness can be operationalized in retrieval-based systems. Support Rate expresses supported claims as a proportion of total scorable claims. No score is assigned when there is no scorable claim or a required measurement is unresolved; a completed all-unsupported response has a score of zero. Comparisons across workflows, model versions, retriever settings, user groups, and time periods require documented, comparable evidence boundaries, claim-selection rules, and adjudication procedures.
+Aggregation turns claim-level judgments into a signal that managers and oversight teams can interpret consistently. Min et al. (2023) show that claim-level supportedness can be aggregated into an interpretable rate, and Es et al. (2023) show that statement-level faithfulness can be operationalized in retrieval-based systems. Support Rate expresses supported claims as a proportion of total scorable claims. The reusable Python scorer implements this aggregation with explicit missing-result states (Oden, 2026a). No score is assigned when there is no scorable claim or a required measurement is unresolved; a completed all-unsupported response has a score of zero. Comparisons across workflows, model versions, retriever settings, user groups, and time periods require documented, comparable evidence boundaries, claim-selection rules, and adjudication procedures.
 
 Threshold design makes the signal actionable inside a decision-support workflow. Autio et al. (2024) argue for context-sensitive responses to generative AI risk, and Tabassi (2023) frames AI risk management as an ongoing managed process rather than a static compliance exercise. Organizations can therefore define informational thresholds that cue the user, review thresholds that trigger supervisory or second-line attention, and intervention thresholds that require human validation or workflow rerouting.
 
@@ -91,7 +91,7 @@ The first three assertions are licensed by the packet. The fourth asserts a
 first-line preference that the supplied material does not establish. Claim-level
 assessment therefore yields three supported propositions out of four, producing
 a Support Rate of .75. The complete question, all five evidence snippets and
-claim-by-claim derivation appear in the companion technical paper (Oden, 2026).
+claim-by-claim derivation appear in the companion technical paper (Oden, 2026b).
 Table 1 presents the organizational response to that measurement.
 
 **Table 1**
@@ -181,7 +181,9 @@ Lyell, D., Magrabi, F., Raban, M. Z., Pont, L. G., Baysari, M. T., Day, R. O., &
 
 Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W.-t., Koh, P. W., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long-form text generation. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 12076–12100). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.741
 
-Oden, C. M. (2026). *Support Rate measurement methods and technical implementation* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-implementation.md
+Oden, C. M. (2026a). *Support Rate* (Version 0.1.1) [Computer software]. GitHub. https://github.com/curtisoden/support-rate
+
+Oden, C. M. (2026b). *Support Rate measurement methods and technical implementation* [Working paper]. https://github.com/curtisoden/support-rate/blob/main/papers/support-rate-implementation.md
 
 Rashkin, H., Nikolaev, V., Lamm, M., Aroyo, L., Collins, M., Das, D., Petrov, S., Tomar, G. S., Turc, I., & Reitter, D. (2023). Measuring attribution in natural language generation models. *Computational Linguistics, 49*(4), 777–840. https://doi.org/10.1162/coli_a_00486
 
