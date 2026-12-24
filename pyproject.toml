@@ -16,7 +16,7 @@ dependencies = []
 packages = ["src/support_rate"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/support_rate", "tests", "README.md", "pyproject.toml", "LICENSE", "docs", "papers", "examples"]
+include = ["src/support_rate", "tests", "README.md", "pyproject.toml", "LICENSE", "LICENSE-PROSE", "docs", "papers", "examples"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

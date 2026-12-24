@@ -119,3 +119,6 @@ package checks and reviewed releases. Consumers select exact private wheel bytes
 by full SHA-256; existing pins remain until separately reviewed. The
 [historical extraction notes](history/extraction-readme.md) preserve earlier
 context and do not override current code or guides. See the [MIT license](LICENSE).
+Authored software is licensed under MIT. Authored papers and prose documentation
+are licensed under [CC BY 4.0](LICENSE-PROSE). Third-party or cited source
+material remains subject to its own rights.
