@@ -1,9 +1,9 @@
 # Support Rate Working Papers
 
 The authored papers and their editable/prose documentation are licensed under
-CC BY 4.0; see [LICENSE-PROSE](../LICENSE-PROSE). Third-party source material,
-cited quotations, examples, and other rights holders remain subject to their
-own terms.
+CC BY 4.0; see [LICENSE-PROSE](../LICENSE-PROSE). Attribution should identify
+Curtis M. Oden for the authored papers/documentation and preserve attribution
+for cited or third-party source material.
 
 The technical paper specifies the measurement protocol and its Python
 implementation:
