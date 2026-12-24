@@ -1,5 +1,9 @@
 # Source and release maintenance
 
+Repository objects use split licensing: authored software uses MIT (`LICENSE`);
+authored papers and prose documentation use CC BY 4.0 (`LICENSE-PROSE`). Third-
+party source, quoted, or cited material remains subject to its own rights.
+
 Edit this standalone repository. SOURCE_OWNER.json records the extraction
 lineage; history preserves the prior provenance, dependency record and README.
 The externally selected Git commit identifies each current build. Update the
